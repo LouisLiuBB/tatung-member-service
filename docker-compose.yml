@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=1
+      - PM2_WATCH=true
+    volumes:
+      - ./myapp:/app/myapp
+      - /app/myapp/node_modules
