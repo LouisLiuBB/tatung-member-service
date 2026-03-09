@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
-import http = require('http');
-import debugFactory = require('debug');
+import http from 'http';
+import debugFactory from 'debug';
+import app from '../app';
 
-const app = require('../app');
 const debug = debugFactory('myapp:server');
 
 const port = normalizePort(process.env.PORT || '3000');
